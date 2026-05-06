@@ -69,7 +69,7 @@ function switchForm(type) {
    ====================================================== */
 function searchFlights() {
     let input = document.getElementById('search-input')?.value.toLowerCase();
-    let cards = document.getElementsByClassName('flight-card');
+     let cards = document.getElementsByClassName('flight-card-cell');
 
     for (let i = 0; i < cards.length; i++) {
         let title = cards[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
