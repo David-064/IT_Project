@@ -1,0 +1,345 @@
+/*  الوضع الليلي (Dark Mode): شكل مستقبلي كده وحاجة فخمة */
+
+/*  خلفية الصفحة (Background) */
+body {
+    /* تدرج لوني غامق من فوق لتحت */
+    background: radial-gradient(circle at top, #0b0f1a, #050814);
+    /* لون الخط فاتح عشان يبان على الخلفية الغامقة */
+    color: #e5e7eb;
+}
+
+/* الناف بار (Navbar) والإحصائيات (Stats) */
+.navbar,
+.stats {
+    /* لون غامق وشفاف شوية */
+    background: rgba(5, 8, 20, 0.85);
+    /* تأثير بلور (Blur) عشان يدي شكل قزاز (Glassmorphism) */
+    backdrop-filter: blur(12px);
+    /* خط تحتاني لونه بنفسجي فاتح عشان يحدد الناف بار */
+    border-bottom: 1px solid rgba(168, 85, 247, 0.4);
+}
+
+/*  اللينكات بتاعت الناف بار */
+.navbar__link {
+    color: #a78bfa;
+}
+
+/* لما الماوس يروح على اللينك */
+.navbar__link:hover {
+    color: #38bdf8;
+    /* ظل خفيف للكلمة عشان تنور */
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.6);
+}
+
+/* الهيرو (الصورة اللي في أول الصفحة) */
+.hero {
+    /* رجعنا الصورة الأصلية لصفحة الرئيسية (Home) */
+    background-image: url("https://images.unsplash.com/photo-1474302770737-173ee21bab63");
+    /* فلتر عشان نغمق الصورة شوية ونزود التباين وتبقى ماشية مع الوضع الليلي */
+    filter: brightness(0.6) contrast(1.2) saturate(1.1);
+    background-size: cover;
+    background-position: center;
+}
+
+/* صورة الهيرو الخاصة بصفحة عن الشركة (About) بس */
+#aboutHero {
+    background-image: url("https://images.unsplash.com/photo-1436491865332-7a61a109cc05");
+}
+
+/* المربع اللي فيه الكلام عشان يبان فوق الصورة الغامقة */
+.hero-content {
+    background: rgba(11, 15, 26, 0.85);
+    /* خلفية غامقة عشان يبان عليها الكلام الفاتح */
+    color: #eee;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    /* تأثير بلور عشان يفصل الكلام عن الخلفية */
+    backdrop-filter: blur(10px);
+    max-width: 90%;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+/*  الكروت ومربعات البحث */
+.search-box,
+.card,
+.payment-card-choice {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(168, 85, 247, 0.25);
+    backdrop-filter: blur(14px);
+    box-shadow: 0 0 25px rgba(168, 85, 247, 0.08);
+    transition: 0.3s;
+}
+
+/* لما تقف على الكارت يطلع لفوق شوية وينور */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 35px rgba(168, 85, 247, 0.25);
+}
+
+/*  الزراير */
+.main-btn,
+.select-btn {
+    /* تدرج لوني يدي شكل حلو للزرار */
+    background: linear-gradient(135deg, #a78bfa, #38bdf8);
+    color: #050814;
+    border-radius: 10px;
+    font-weight: 900;
+}
+
+/* لما الماوس يجي على الزرار */
+.main-btn:hover {
+    box-shadow: 0 0 20px rgba(167, 139, 250, 0.5);
+}
+
+/* عناوين السكاشن */
+.section-label {
+    color: white;
+}
+
+.input-group {
+    color: white;
+}
+
+/* تنسيق الجداول لتناسب شكل الصفحة الأصلي في الدارك مود */
+.about-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    background: #444;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.about-table th,
+.about-table td {
+    padding: 20px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.about-table th {
+    background-color: #444;
+    color: #d4af37;
+    /* لون دهبي عشان يليق مع الفخامة */
+    font-size: 1.2rem;
+    width: 30%;
+}
+
+.about-table td {
+    color: #d4af37;
+    line-height: 1.6;
+}
+
+/* زرار تبديل الوضع (دارك ولايت) */
+.theme-toggle {
+    background: #d4af37;
+    color: white;
+    border: 1px solid black;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: rgba(13, 210, 16, 0.7);
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+}
+
+/* الجداول المتقدمة */
+.advanced-table-wrapper {
+    background-color: #0b0f1a;
+}
+
+.advanced-table {
+    background: black;
+    color: white;
+}
+
+.advanced-table thead {
+    background: rgb(102, 234, 92);
+    color: #050814;
+}
+
+/* ✏️ مربعات الكتابة في الفورم */
+input,
+textarea {
+    background: rgba(5, 8, 20, 0.7);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    color: white;
+    padding: 12px;
+}
+
+input:focus {
+    border-color: #a78bfa;
+    box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+}
+
+/* مسافات بين الحروف في السكاشن */
+.section {
+    letter-spacing: 0.3px;
+}
+
+/* حجوزاتي (MY BOOKINGS) */
+.table-container {
+    background: #0b0f1a;
+}
+
+.advanced-bookings-table th {
+    background-color: #d4af37;
+    color: white;
+}
+
+.advanced-bookings-table td {
+    color: white;
+}
+
+.advanced-bookings-table tbody tr:hover {
+    background-color: #093a4f;
+    transition: 0.3s;
+}
+
+/* ======================================================
+    حساب اليوزر (كلمة Hi وزرار تسجيل الخروج)
+====================================================== */
+
+.user-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-name {
+    font-weight: 900;
+    color: #a78bfa;
+    text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+}
+
+.logout-btn {
+    background: linear-gradient(135deg, #a78bfa, #38bdf8);
+    color: #050814;
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    box-shadow: 0 0 15px rgba(167, 139, 250, 0.6);
+}
+
+/* ======================================================
+   تظبيط المقاسات للشاشات (الريسبونسيف)
+====================================================== */
+
+@media (max-width: 992px) {
+    .hero-content {
+        max-width: 95%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 40px 15px;
+    }
+
+    .hero-content {
+        padding: 20px;
+        text-align: center;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .navbar,
+    .stats {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content {
+        padding: 15px;
+    }
+
+    .navbar__link {
+        font-size: 14px;
+    }
+
+    .main-btn,
+    .select-btn {
+        width: 100%;
+    }
+}
+
+/* ======================================================
+   تحسين ألوان كروت الرحلات في الوضع الداكن
+====================================================== */
+.flights-table .card {
+    background: rgba(20, 25, 45, 0.85);
+    border: 1px solid rgba(168, 85, 247, 0.5);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+    text-align: center;
+}
+
+.flights-table .card:hover {
+    background: rgba(30, 35, 60, 0.95);
+    box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+}
+
+.price {
+    color: #38bdf8 !important;
+}
+
+/* ======================================================
+   تحسين فورم الدفع (Cash & Visa) في الوضع الداكن
+====================================================== */
+.checkout-title {
+    color: #a78bfa;
+}
+
+.price-title {
+    color: #38bdf8;
+}
+
+.account-details-td {
+    background: rgba(168, 85, 247, 0.15);
+    color: #eee;
+    border-right: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.advanced-payment-table td,
+.advanced-payment-table th {
+    border: 1px solid rgba(168, 85, 247, 0.3);
+}
+
+.advanced-payment-table th {
+    background-color: rgba(11, 15, 26, 0.9);
+    color: #38bdf8;
+    border-bottom: 2px solid #a78bfa;
+}
+
+/* ======================================================
+   سكشن الفيديو - الوضع الليلي
+====================================================== */
+.video-box {
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    background: rgba(5, 8, 20, 0.7);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.15);
+}
+
+.video-text h3 {
+    color: #a78bfa;
+}
+
+.video-text h3 i {
+    color: #38bdf8;
+}
+
+.video-text p {
+    color: #c8ccd4;
+}
